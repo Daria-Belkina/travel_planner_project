@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+
+{% block title %}{{ trip.title }}{% endblock %}
+
+{% block content %}
+
+<h2>{{ trip.title }}</h2>
+
+<p><strong>Страна:</strong> {{ trip.country }}</p>
+<p><strong>Город:</strong> {{ trip.city }}</p>
+<p><strong>Дата начала:</strong> {{ trip.start_date }}</p>
+<p><strong>Дата окончания:</strong> {{ trip.end_date }}</p>
+
+{% if trip.description %}
+    <p><strong>Описание:</strong> {{ trip.description }}</p>
+{% endif %}
+
+<hr>
+
+<h3>Управление поездкой</h3>
+
+<a href="/trip/{{ trip.id }}/edit">
+    <button type="button">Редактировать поездку</button>
+</a>
+
+<form action="/trip/{{ trip.id }}/delete"
+      method="post"
+      onsubmit="return confirm('Удалить поездку и все связанные места?');">
+
+    <button type="submit">Удалить поездку</button>
+
+</form>
+
+<hr>
+
+<h3>Места для посещения</h3>
+
+<a href="/trip/{{ trip.id }}/add_place">
+    <button type="button">Добавить место</button>
+</a>
+
+{% if places %}
+
+    <table>
+        <thead>
+            <tr>
+                <th>Название</th>
+                <th>Тип</th>
+                <th>Адрес</th>
+                <th>Дата посещения</th>
+                <th>Описание</th>
+                <th>Статус</th>
+                <th>Действие</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for place in places %}
+                <tr>
+                    <td>{{ place.name }}</td>
+                    <td>{{ place.type }}</td>
+                    <td>{{ place.address or "Не указан" }}</td>
+                    <td>{{ place.visit_date or "Не указана" }}</td>
+                    <td>{{ place.description or "Нет описания" }}</td>
+
+                    <td class="visit-status">
+                        {% if place.visited %}
+                            <span class="success">Посещено</span>
+                        {% else %}
+                            <span>Не посещено</span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {% if not place.visited %}
+                            <button
+                                type="button"
+                                class="visited-button"
+                                data-place-id="{{ place.id }}">
+                                Отметить посещённым
+                            </button>
+                        {% else %}
+                            <button type="button" disabled>
+                                Посещено
+                            </button>
+                        {% endif %}
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+{% else %}
+
+    <p>В этой поездке пока нет добавленных мест.</p>
+
+{% endif %}
+
+<br>
+
+<a href="/">Вернуться к списку поездок</a>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script>
+document.querySelectorAll(".visited-button").forEach(button => {
+    button.addEventListener("click", function() {
+        const placeId = this.dataset.placeId;
+
+        this.disabled = true;
+
+        fetch(`/place/${placeId}/visited`, {
+            method: "POST"
+        })
+        .then(response => {
+            if (response.ok) {
+                this.closest("tr").querySelector(".visit-status").innerHTML =
+                    '<span class="success">Посещено</span>';
+
+                this.textContent = "Посещено";
+            } else {
+                alert("Не удалось обновить статус");
+                this.disabled = false;
+            }
+        })
+        .catch(() => {
+            alert("Ошибка соединения с сервером");
+            this.disabled = false;
+        });
+    });
+});
+
+</script>
+
+{% endblock %}

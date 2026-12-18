@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Добавление поездки{% endblock %}
+
+{% block content %}
+
+<h2>Добавление поездки</h2>
+
+{% if error %}
+    <p class="error">{{ error }}</p>
+{% endif %}
+
+<form action="/add_trip" method="post">
+
+    <label for="title">Название поездки:</label>
+    <input type="text" id="title" name="title" maxlength="100" required>
+
+    <br><br>
+
+    <label for="country">Страна:</label>
+    <input type="text" id="country" name="country" maxlength="100" required>
+
+    <br><br>
+
+    <label for="city">Город:</label>
+    <input type="text" id="city" name="city" maxlength="100" required>
+
+    <br><br>
+
+    <label for="start_date">Дата начала:</label>
+    <input type="date" id="start_date" name="start_date" required>
+
+    <br><br>
+
+    <label for="end_date">Дата окончания:</label>
+    <input type="date" id="end_date" name="end_date" required>
+
+    <br><br>
+
+    <label for="description">Описание:</label>
+    <textarea id="description" name="description" maxlength="1000"></textarea>
+
+    <br><br>
+
+    <button type="submit">Сохранить поездку</button>
+
+</form>
+
+<a href="/">Назад к поездкам</a>
+
+{% endblock %}

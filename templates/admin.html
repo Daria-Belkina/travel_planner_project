@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Администрирование{% endblock %}
+
+{% block content %}
+
+<h2>Панель администратора</h2>
+
+<p>Вы вошли как администратор: {{ user.username }}</p>
+
+<h3>Пользователи системы</h3>
+
+{% if users %}
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Логин</th>
+                <th>Роль</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for item in users %}
+                <tr>
+                    <td>{{ item.id }}</td>
+                    <td>{{ item.username }}</td>
+                    <td>{{ item.role }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+{% else %}
+
+    <p>Пользователей пока нет.</p>
+
+{% endif %}
+
+<p><a href="/etl">Перейти к ETL</a></p>
+
+{% endblock %}

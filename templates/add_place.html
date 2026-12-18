@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Добавление места{% endblock %}
+
+{% block content %}
+
+<h2>Добавление места в поездку: {{ trip.title }}</h2>
+
+{% if error %}
+    <p class="error">{{ error }}</p>
+{% endif %}
+
+<form action="/trip/{{ trip.id }}/add_place" method="post">
+
+    <label for="name">Название места:</label>
+    <input type="text" id="name" name="name" maxlength="100" required>
+
+    <br><br>
+
+    <label for="type">Тип места:</label>
+    <select id="type" name="type" required>
+        <option value="Достопримечательность">Достопримечательность</option>
+        <option value="Кафе">Кафе</option>
+        <option value="Ресторан">Ресторан</option>
+        <option value="Другое">Другое</option>
+    </select>
+
+    <br><br>
+
+    <label for="address">Адрес:</label>
+    <input type="text" id="address" name="address"  maxlength="200">
+
+    <br><br>
+
+    <label for="visit_date">Дата посещения:</label>
+    <input type="date" id="visit_date" name="visit_date">
+
+    <br><br>
+
+    <label for="description">Описание:</label>
+    <textarea id="description" name="description" maxlength="1000"></textarea>
+
+    <br><br>
+
+    <button type="submit">Добавить место</button>
+
+</form>
+
+<a href="/trip/{{ trip.id }}">Назад к поездке</a>
+
+{% endblock %}

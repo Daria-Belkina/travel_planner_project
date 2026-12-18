@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block title %}ETL{% endblock %}
+
+{% block content %}
+
+<h2>Импорт мест через ETL</h2>
+
+{% if msg %}
+    <p class="success">{{ msg }}</p>
+{% endif %}
+
+{% if error %}
+    <p class="error">{{ error }}</p>
+{% endif %}
+
+<h3>Загрузка CSV-файла</h3>
+
+<form action="/etl/upload" method="post" enctype="multipart/form-data">
+
+    <label for="file">Выберите CSV-файл:</label>
+    <input type="file" id="file" name="file" accept=".csv" required>
+
+    <br><br>
+
+    <button type="submit">Загрузить файл</button>
+
+</form>
+
+<hr>
+
+<h3>Запуск ETL</h3>
+
+<form action="/etl/run" method="post">
+
+    <label for="source">Источник данных:</label>
+
+    <select id="source" name="source" required>
+        {% for source in sources %}
+            <option value="{{ source }}">{{ source }}</option>
+        {% endfor %}
+    </select>
+
+    <br><br>
+
+    <label for="trip_id">Поездка, в которую добавить места:</label>
+
+    <select id="trip_id" name="trip_id" required>
+        {% for trip in trips %}
+            <option value="{{ trip.id }}">
+                {{ trip.title }} — {{ trip.city }}
+            </option>
+        {% endfor %}
+    </select>
+
+    <br><br>
+
+    <button type="submit">Запустить ETL</button>
+
+</form>
+
+<hr>
+
+<h3>История запусков ETL</h3>
+
+{% if runs %}
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Файл</th>
+                <th>Начало</th>
+                <th>Окончание</th>
+                <th>Статус</th>
+                <th>Извлечено</th>
+                <th>Загружено</th>
+                <th>Отклонено</th>
+                <th>Ошибка</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for run in runs %}
+                <tr>
+                    <td>{{ run.id }}</td>
+                    <td>{{ run.source_filename }}</td>
+                    <td>{{ run.started_at }}</td>
+                    <td>{{ run.finished_at or "—" }}</td>
+                    <td>{{ run.status }}</td>
+                    <td>{{ run.rows_extracted }}</td>
+                    <td>{{ run.rows_loaded }}</td>
+                    <td>{{ run.rows_rejected }}</td>
+                    <td>{{ run.error or "—" }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+{% else %}
+
+    <p>Запусков ETL пока нет.</p>
+
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Мои поездки{% endblock %}
+
+{% block content %}
+
+<h2>Мои поездки</h2>
+
+<p>Добро пожаловать, {{ user.username }}!</p>
+
+<a href="/add_trip">
+    <button type="button">Добавить поездку</button>
+</a>
+
+{% if trips %}
+
+    <table>
+        <thead>
+            <tr>
+                <th>Название</th>
+                <th>Страна</th>
+                <th>Город</th>
+                <th>Дата начала</th>
+                <th>Дата окончания</th>
+                <th>Действие</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for trip in trips %}
+                <tr>
+                    <td>{{ trip.title }}</td>
+                    <td>{{ trip.country }}</td>
+                    <td>{{ trip.city }}</td>
+                    <td>{{ trip.start_date }}</td>
+                    <td>{{ trip.end_date }}</td>
+                    <td>
+                        <a href="/trip/{{ trip.id }}">Подробнее</a>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+{% else %}
+
+    <p>У вас пока нет поездок.</p>
+
+{% endif %}
+
+{% endblock %}
